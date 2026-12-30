@@ -1,0 +1,45 @@
+name: lfcc_lcnn
+DB: features/
+DB_trn: train/
+DB_dev: dev/
+DB_eval: dev/
+dir_meta_trn: data/labels/train_labels.csv
+dir_meta_dev: data/labels/dev_labels.csv
+dir_meta_eval: data/labels/dev_labels.csv
+checkpoint: runs/lfcc_lcnn/models/best.pt
+gpu_idx: [0] #[0, 1]
+nb_proc_db: 4
+save_dir: runs/
+optimizer: Adam #sgd
+lr: 0.0005
+opt_mom: 0.9
+wd: 0.0001
+epoch: 200
+pretrn_epoch: 100
+#epoch: 2
+#pretrn_epoch: 1
+batch_size: 256
+nb_time: 400
+feat_dim: 1
+lrdec_milestones: [120, 150]
+lrdec: 0.2
+
+#flags
+comet_disable: 1
+do_lr_dec: 0
+nebnfrov: 0 #for sgd optim
+amsgrad: 1 #for adam optim
+save_best_only: 0
+
+
+#model-related
+model:
+  in_channels: 1
+  filts: [16, [16, 32], [32, 64], [64, 64], [64, 128], [128, 128]]
+  kernels: [[3, 7], [3, 7], [3, 7], [3, 7], [3, 7], [3, 7]]
+  strides: [1, 1, [2, 4], [2, 4], [2, 4], [2, 4]]
+  blocks: [1, 2, 2, 2]
+  nb_fc_node: 64 #4096 #64
+  nb_classes: 2
+  gru_node: 512 #org: 512
+  nb_gru_layer: 1

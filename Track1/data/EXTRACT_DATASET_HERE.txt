@@ -1,0 +1,6 @@
+Unzip track1_training_datasets.zip, then place the contents of its
+track1_training_datasets/ folder directly into this data/ directory:
+  data/train/*.wav
+  data/dev/*.wav
+  data/labels/train_labels.csv
+  data/labels/dev_labels.csv
